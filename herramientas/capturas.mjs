@@ -26,8 +26,8 @@ const TOMAS = [
   { nombre: "13-experiencia", ruta: "/experience", ...ESCRITORIO },
   { nombre: "14-celular-inicio", ruta: "/", ...CELULAR },
   { nombre: "15-celular-menu", ruta: "/", ...CELULAR, accion: "menu" },
-  { nombre: "16-celular-ficha", ruta: "/projects/turnosar", ...CELULAR, elemento: ".art-case-pitch", bloque: "start" },
-  { nombre: "17-celular-contacto", ruta: "/", ...CELULAR, elemento: "#contacto", bloque: "start" },
+  { nombre: "16-celular-ficha", ruta: "/projects/turnosar", ...CELULAR, elemento: ".art-case-pitch", bloque: "start", margen: 230 },
+  { nombre: "17-celular-contacto", ruta: "/", ...CELULAR, elemento: ".art-contact__title", bloque: "start", margen: 110 },
 ];
 
 const navegador = await chromium.launch();
@@ -42,7 +42,12 @@ for (const t of TOMAS) {
   });
   await pagina.waitForTimeout(600);
   if (t.elemento) {
-    await pagina.evaluate(({ sel, bloque }) => document.querySelector(sel).scrollIntoView({ block: bloque ?? "center" }), { sel: t.elemento, bloque: t.bloque });
+    await pagina.evaluate(({ sel, bloque, margen }) => {
+      document.querySelector(sel).scrollIntoView({ block: bloque ?? "center" });
+      // margen: deja aire arriba del elemento (por la barra fija y el título que lo precede)
+      const marco = document.querySelector("#scrollbar");
+      if (margen) { if (marco) marco.scrollTop -= margen; window.scrollBy(0, -margen); }
+    }, { sel: t.elemento, bloque: t.bloque, margen: t.margen });
   }
   if (t.accion === "menu") await pagina.click(".art-menu-bar-btn");
   await pagina.waitForTimeout(1300);

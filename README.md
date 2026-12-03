@@ -66,13 +66,9 @@ Y los de gestión, el cronograma real, la matriz RACI, el registro de riesgos y 
 ![Experiencia](capturas/13-experiencia.png)
 
 ### En el celular
+Todo el sitio se adapta a 390 px: navegación apilada, menú lateral, fichas y formulario a todo el ancho.
 
-<p>
-  <img src="capturas/14-celular-inicio.png" alt="Portada en el celular" width="220" />
-  <img src="capturas/15-celular-menu.png" alt="Menú en el celular" width="220" />
-  <img src="capturas/16-celular-ficha.png" alt="Ficha en el celular" width="220" />
-  <img src="capturas/17-celular-contacto.png" alt="Contacto en el celular" width="220" />
-</p>
+![Portada, menú, ficha y contacto en el celular](capturas/celular.png)
 
 ---
 
@@ -169,5 +165,6 @@ Varios tienen su propio repositorio público en [github.com/Codeginny](https://g
 ```bash
 npm install playwright
 BASE_URL=http://localhost:3010 node herramientas/capturas.mjs   # capturas/
-python3 herramientas/analizar.py                               # analisis/ (necesita Pillow)
+python3 herramientas/galeria.py                                # capturas/celular.png (necesita Pillow)
+python3 herramientas/analizar.py                               # analisis/
 ```
