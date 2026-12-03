@@ -2,7 +2,7 @@
 Recortes anotados del análisis UX/UI, con los colores del portfolio:
 degradado naranja → rosa → violeta para lo que funciona y celeste para las mejoras.
 
-Uso: python3 herramientas/analizar.py   (lee capturas/, escribe analisis/)
+Uso: python3 herramientas/analizar.py   (lee antes/, la versión analizada; escribe analisis/)
 """
 from pathlib import Path
 
@@ -83,7 +83,7 @@ def degradado(ancho, alto):
 
 
 def anotar(nombre, archivo, caja, notas, escala):
-    base = Image.open(RAIZ / "capturas" / archivo).convert("RGB")
+    base = Image.open(RAIZ / "antes" / archivo).convert("RGB")
     x0, y0, x1, y1 = (round(v * escala) for v in caja)
     zona = base.crop((x0, y0, x1, y1))
     ancho_img = 1200 if zona.width > zona.height else 620

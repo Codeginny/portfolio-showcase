@@ -1,10 +1,10 @@
-# Portfolio de Virginia Ponce
+# Mi Portfolio — Análisis UX/UI
 
 Mi portfolio profesional: **14 casos de estudio** de producto, desarrollo full-stack, diseño UX/UI y datos, contados en primera persona con capturas anotadas, decisiones, métricas y dashboards con datos reales.
 
-> Este repositorio es la presentación del portfolio: muestra cómo quedó, qué hace y un análisis UX/UI del propio sitio. El código está en un repositorio privado.
+> Este repositorio es la presentación del portfolio: muestra cómo quedó, qué hace, el análisis UX/UI que le hice al propio sitio y los cambios que apliqué después. El código está en un repositorio privado.
 
-**En este README:** [Cómo se ve](#cómo-se-ve) · [Análisis UX/UI](#análisis-uxui) · [Funciones](#funciones) · [Stack](#stack)
+**En este README:** [Cómo se ve](#cómo-se-ve) · [Análisis UX/UI](#análisis-uxui) · [Cambios aplicados](#cambios-aplicados) · [Funciones](#funciones) · [Stack](#stack)
 
 ---
 
@@ -15,12 +15,10 @@ Un titular de cuatro palabras resume el perfil y, al lado, la tarjeta con foto, 
 
 ![Portada del portfolio](capturas/01-inicio.png)
 
-### Dos recorridos
-Debajo de la portada, dos tarjetas separan el trabajo en **Desarrollo & Diseño UX/UI** y **Producto, Proyectos & Datos**, cada una con su número, su color y su flecha.
+### Elegí por dónde empezar
+Debajo de la portada, un único selector separa el trabajo en **Desarrollo & Diseño UX/UI** y **Producto, Proyectos & Datos**; cada recorrido se despliega con sus proyectos.
 
-![Tarjetas de las dos áreas](capturas/02-inicio-areas.png)
-
-![Selector de recorridos y marcas](capturas/03-inicio-recorridos.png)
+![Selector de recorridos](capturas/03-inicio-recorridos.png)
 
 ### Marcas
 Dos carruseles con los logos de las marcas con las que trabajé, todos en blanco para que ninguno le gane al resto.
@@ -74,22 +72,22 @@ Todo el sitio se adapta a 390 px: navegación apilada, menú lateral, fichas y f
 
 ## Análisis UX/UI
 
-Revisé el sitio terminado como lo haría con el producto de un cliente: qué decisiones funcionan, por qué, y qué cambiaría en la próxima versión.
+Revisé el sitio terminado como lo haría con el producto de un cliente: qué decisiones funcionan, por qué y qué cambiar. Las capturas de esta sección son de **la versión analizada**, antes de los cambios.
 
 **Cómo leer las capturas:** las etiquetas con el **degradado del portfolio** marcan lo que funciona; las **celestes**, las oportunidades de mejora.
 
 ### Resumen
 
-| | Hallazgo | Impacto | Prioridad |
-|---|---|---|---|
-| ✅ | El perfil se entiende en cinco segundos: titular de cuatro palabras + tarjeta con rol, modalidad y CV | Alto | — |
-| ✅ | Una sola acción principal por pantalla, siempre con el degradado (Contactame, Descargar CV, Enviar mensaje) | Alto | — |
-| ✅ | Las fichas ponen la demo y el código arriba: no hace falta leer el caso entero para probar el proyecto | Alto | — |
-| 🔷 | La elección de recorrido aparece dos veces en el inicio (tarjetas y selector 01/02) | Medio | Alta |
-| 🔷 | Al abrir el menú lateral, la página se corre y corta el titular | Medio | Alta |
-| 🔷 | Mezcla de idiomas: «HOME» en las fichas, «Product · Project · BI» en el inicio | Bajo | Media |
-| 🔷 | En el celular, cuatro botones grandes empujan el titular fuera de la primera pantalla | Medio | Media |
-| 🔷 | El texto que se escribe solo no tiene versión estática para lectores de pantalla | Bajo | Baja |
+| | Hallazgo | Impacto | Prioridad | Estado |
+|---|---|---|---|---|
+| ✅ | El perfil se entiende en cinco segundos: titular de cuatro palabras + tarjeta con rol, modalidad y CV | Alto | — | — |
+| ✅ | Una sola acción principal por pantalla, siempre con el degradado (Contactame, Descargar CV, Enviar mensaje) | Alto | — | — |
+| ✅ | Las fichas ponen la demo y el código arriba: no hace falta leer el caso entero para probar el proyecto | Alto | — | — |
+| 🔷 | La elección de recorrido aparece dos veces en el inicio (tarjetas y selector 01/02) | Medio | Alta | ✔ Resuelto |
+| 🔷 | Al abrir el menú lateral, la página se corre y corta el titular | Medio | Alta | ✔ Resuelto |
+| 🔷 | Mezcla de idiomas: «HOME» en las fichas, «Product · Project · BI» en el inicio | Bajo | Media | ✔ Resuelto |
+| 🔷 | En el celular, cuatro botones grandes empujan el titular fuera de la primera pantalla | Medio | Media | ✔ Resuelto |
+| 🔷 | El texto que se escribe solo no tiene versión estática para lectores de pantalla | Bajo | Baja | ✔ Resuelto |
 
 ### 1. Portada: jerarquía y primera impresión
 El ojo va primero al titular, después a la foto y por último a las acciones. El contacto se distingue del resto de la navegación sólo por el color, sin agregar elementos.
@@ -123,12 +121,44 @@ La navegación apilada es cómoda para el pulgar, pero ocupa toda la primera pan
 
 ![Análisis de la portada en el celular](analisis/a07-celular.png)
 
-### Próxima versión
-1. Dejar un solo selector de recorrido en el inicio.
-2. Menú lateral superpuesto, sin desplazar la página.
-3. Todas las etiquetas en español («INICIO», «Producto · Proyectos · Datos»).
-4. En el celular, navegación compacta en un menú y el contacto como único botón grande.
-5. Versión estática del texto animado para lectores de pantalla.
+---
+
+## Cambios aplicados
+
+Con el análisis hecho, prioricé los cambios por lo que nota un recruiter que entra al sitio y por el esfuerzo de cada uno. Primero los que se ven en los primeros segundos (portada en el celular, idioma), después la arquitectura de información y al final el menú, que era el único con riesgo de romper algo.
+
+### 1. Portada compacta en el celular
+**Qué cambié:** en pantallas de hasta 680 px la portada muestra sólo el botón Proyectos y el titular. Educación, Experiencia, Contacto y la etiqueta «Preparada para el siguiente reto» siguen disponibles en el menú lateral.
+
+**Por qué:** muchos recruiters abren el link desde el celular. Antes, la primera pantalla eran cuatro botones y una etiqueta; el titular, que es lo que presenta el perfil, quedaba abajo. Ahora se ve apenas entra.
+
+![Antes y después de la portada en el celular](cambios/c01-portada-celular.png)
+
+### 2. Un solo selector de recorrido
+**Qué cambié:** saqué las tarjetas de áreas que estaban debajo de la portada y dejé el selector «Elegí por dónde empezar», que además despliega los proyectos de cada área. Educación y las marcas pasaron a ir después.
+
+**Por qué:** la misma elección aparecía dos veces seguidas. Eso alarga la página y obliga a decidir dos veces; con un solo punto de entrada la arquitectura queda más clara.
+
+![Antes y después del selector de recorridos](cambios/c02-selector.png)
+
+### 3. Todas las etiquetas en español
+**Qué cambié:** «Product · Project · BI» pasó a «Producto · Proyectos · Datos» y la etiqueta vertical de las fichas dice «INICIO» en vez de «HOME».
+
+**Por qué:** un sitio en español con etiquetas sueltas en inglés se lee descuidado, y la consistencia de idioma es un detalle que quien revisa portfolios de UX mira.
+
+![Antes y después de las etiquetas](cambios/c04-etiquetas.png)
+
+### 4. Menú lateral superpuesto
+**Qué cambié:** al abrir el menú, el panel entra desde la derecha y queda encima de la página, oscurecida, en lugar de empujar todo el contenido hacia la izquierda.
+
+**Por qué:** el corrimiento cortaba el titular («ISEÑO», «ÓDIGO») y daba sensación de pantalla rota. Superponer el panel mantiene el contexto y se siente más estable.
+
+![Antes y después del menú lateral](cambios/c03-menu.png)
+
+### 5. Texto animado accesible
+**Qué cambié:** la frase que se escribe sola debajo del titular ahora tiene una versión completa para lectores de pantalla y, si el sistema tiene activado «reducir movimiento», se muestra fija.
+
+**Por qué:** un lector de pantalla leía letras sueltas a medio escribir, y la animación constante molesta a quien es sensible al movimiento. No cambia lo que ve la mayoría, pero hace el sitio usable para más personas.
 
 ---
 
@@ -166,5 +196,6 @@ Varios tienen su propio repositorio público en [github.com/Codeginny](https://g
 npm install playwright
 BASE_URL=http://localhost:3010 node herramientas/capturas.mjs   # capturas/
 python3 herramientas/galeria.py                                # capturas/celular.png (necesita Pillow)
-python3 herramientas/analizar.py                               # analisis/
+python3 herramientas/analizar.py                               # analisis/ (sobre antes/, la versión analizada)
+python3 herramientas/antes_despues.py                          # cambios/
 ```

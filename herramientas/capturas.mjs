@@ -12,7 +12,6 @@ const CELULAR = { ancho: 390, alto: 844, escala: 3 };
 // elemento: se centra en pantalla · bloque: "start" lo pega arriba · accion: qué tocar antes de la foto
 const TOMAS = [
   { nombre: "01-inicio", ruta: "/", ...ESCRITORIO },
-  { nombre: "02-inicio-areas", ruta: "/", ...ESCRITORIO, elemento: ".art-hero-features" },
   { nombre: "03-inicio-recorridos", ruta: "/", ...ESCRITORIO, elemento: ".art-area-group__title", bloque: "start" },
   { nombre: "04-inicio-marcas", ruta: "/", ...ESCRITORIO, elemento: ".art-brands-strip" },
   { nombre: "05-contacto", ruta: "/", ...ESCRITORIO, elemento: "#contacto", bloque: "start" },
