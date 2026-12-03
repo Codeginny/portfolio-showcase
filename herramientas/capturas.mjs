@@ -21,6 +21,7 @@ const TOMAS = [
   { nombre: "09-ficha-producto", ruta: "/projects/vertice", ...ESCRITORIO, elemento: "#producto", bloque: "start" },
   { nombre: "10-ficha-dashboard", ruta: "/projects/pulso", ...ESCRITORIO, elemento: 'img[src*="pulso/dashboard.png"]' },
   { nombre: "11-ficha-gantt", ruta: "/projects/ltech-pmo", ...ESCRITORIO, elemento: ".art-case-gantt" },
+  { nombre: "18-ficha-seguridad", ruta: "/projects/ltech-pmo", ...ESCRITORIO, elemento: "#seguridad", bloque: "start", margen: 120 },
   { nombre: "12-educacion", ruta: "/history", ...ESCRITORIO },
   { nombre: "13-experiencia", ruta: "/experience", ...ESCRITORIO },
   { nombre: "14-celular-inicio", ruta: "/", ...CELULAR },

@@ -4,7 +4,7 @@ Mi portfolio profesional: **14 casos de estudio** de producto, desarrollo full-s
 
 > Este repositorio es la presentación del portfolio: muestra cómo quedó, qué hace, el análisis UX/UI que le hice al propio sitio y los cambios que apliqué después. El código está en un repositorio privado.
 
-**En este README:** [Cómo se ve](#cómo-se-ve) · [Análisis UX/UI](#análisis-uxui) · [Cambios aplicados](#cambios-aplicados) · [Funciones](#funciones) · [Stack](#stack)
+**En este README:** [Cómo se ve](#cómo-se-ve) · [Análisis UX/UI](#análisis-uxui) · [Cambios aplicados](#cambios-aplicados) · [Auditoría SEO](#auditoría-seo) · [Funciones](#funciones) · [Stack](#stack)
 
 ---
 
@@ -56,6 +56,10 @@ Cinco proyectos tienen un dashboard con datasets públicos reales, en la paleta 
 Y los de gestión, el cronograma real, la matriz RACI, el registro de riesgos y el informe semanal:
 
 ![Cronograma de L-Tech PMO](capturas/11-ficha-gantt.png)
+
+Cada ficha cierra con una sección de **Seguridad**: qué cuidé para que el proyecto no se pueda romper ni abusar (autenticación, validación, límites de intentos, datos ficticios en las demos).
+
+![Sección de seguridad de L-Tech PMO](capturas/18-ficha-seguridad.png)
 
 ### Educación y experiencia
 
@@ -162,6 +166,27 @@ Con el análisis hecho, prioricé los cambios por lo que nota un recruiter que e
 
 ---
 
+## Auditoría SEO
+
+Después de los cambios de UX/UI audité el sitio como lo haría un buscador: títulos, descripciones, encabezados, imágenes, indexación, datos estructurados y peso. Prioricé cada hallazgo como crítico, importante o mejora y lo corregí.
+
+| | Hallazgo | Prioridad | Corrección | Estado |
+|---|---|---|---|---|
+| 🔴 | No había `robots.txt` ni `sitemap.xml` | Crítica | Se generan solos e incluyen todas las fichas | ✔ Resuelto |
+| 🔴 | Sin dominio base, canonical ni Open Graph | Crítica | Al compartir un link se ve título, descripción e imagen | ✔ Resuelto |
+| 🔴 | Las fichas no tenían descripción y su título mezclaba inglés («\| Projects») | Crítica | Título del caso y descripción tomada de su resumen | ✔ Resuelto |
+| 🔴 | El `h1` de cada ficha era «¿Listo para tu próximo proyecto?» | Crítica | El título del caso es el `h1`; el llamado a la acción, `h2` | ✔ Resuelto |
+| 🟡 | Todas las páginas tenían la misma descripción | Importante | Una descripción propia por página | ✔ Resuelto |
+| 🟡 | Sin datos estructurados | Importante | JSON-LD de persona y de cada caso de estudio | ✔ Resuelto |
+| 🟡 | Imágenes sin texto alternativo o con uno genérico | Importante | `alt` descriptivo; vacío sólo en lo decorativo | ✔ Resuelto |
+| 🟡 | 56 capturas de más de 500 KB en PNG/JPG | Importante | Pasadas a WebP: de 37,9 MB a 6 MB | ✔ Resuelto |
+| 🟢 | Fuentes con pesos sin uso y avisos de conexión innecesarios | Mejora | Menos archivos de fuente por página | ✔ Resuelto |
+| 🟢 | Nada pensado para buscadores con IA | Mejora | `llms.txt` con el resumen de cada caso | ✔ Resuelto |
+
+Además borré las imágenes de la plantilla que no se usaban: la carpeta de imágenes bajó de 143 MB a 107 MB.
+
+---
+
 ## Funciones
 
 - **Casos de estudio integrales**: problema, decisiones con su porqué, desafíos, métricas y versión 2.0, divididos por área (producto, full-stack, diseño, datos, gestión).
@@ -171,6 +196,8 @@ Con el análisis hecho, prioricé los cambios por lo que nota un recruiter que e
 - **Botones de demo, código y Figma** al principio de cada ficha.
 - **Banners HD** en WebP con versión de 1280 px, que se renderizan en el servidor y cargan primero.
 - **Filtros por recorrido** en la grilla de proyectos.
+- **Sección de seguridad** en cada ficha, con lo que cuida cada proyecto.
+- **SEO completo**: títulos y descripciones por página, Open Graph, JSON-LD, sitemap, robots y `llms.txt`.
 - **Formulario de contacto**, mail y WhatsApp directo.
 - **Contenido en Markdown**: cada caso es un archivo con frontmatter, así se suman proyectos sin tocar código.
 
@@ -194,8 +221,14 @@ Varios tienen su propio repositorio público en [github.com/Codeginny](https://g
 
 ```bash
 npm install playwright
-BASE_URL=http://localhost:3010 node herramientas/capturas.mjs   # capturas/
+BASE_URL=http://localhost:3011 node herramientas/capturas.mjs   # capturas/
 python3 herramientas/galeria.py                                # capturas/celular.png (necesita Pillow)
 python3 herramientas/analizar.py                               # analisis/ (sobre antes/, la versión analizada)
 python3 herramientas/antes_despues.py                          # cambios/
 ```
+
+## Licencia
+
+© 2026 Virginia Ponce. Todos los derechos reservados.
+
+Este repositorio es público sólo para mostrar mi trabajo como portfolio y para evaluación técnica. No se otorga permiso para copiar, modificar, distribuir ni usar este código, total o parcialmente, sin mi autorización por escrito. Ver [LICENSE](LICENSE).
