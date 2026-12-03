@@ -6,16 +6,28 @@ import path from "node:path";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3010";
 const SALIDA = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "capturas");
+const ESCRITORIO = { ancho: 1440, alto: 900 };
+const CELULAR = { ancho: 390, alto: 844, escala: 3 };
 
+// elemento: se centra en pantalla · bloque: "start" lo pega arriba · accion: qué tocar antes de la foto
 const TOMAS = [
-  { nombre: "01-inicio", ruta: "/", ancho: 1440, alto: 900 },
-  { nombre: "02-proyectos", ruta: "/projects", ancho: 1440, alto: 900, bajar: 0 },
-  { nombre: "03-ficha-encabezado", ruta: "/projects/vertice", ancho: 1440, alto: 900, elemento: ".art-case-pitch", margen: 260 },
-  { nombre: "04-ficha-producto", ruta: "/projects/vertice", ancho: 1440, alto: 900, elemento: "#producto", margen: 120 },
-  { nombre: "05-ficha-dashboard", ruta: "/projects/pulso", ancho: 1440, alto: 900, elemento: 'img[src*="pulso/dashboard.png"]', margen: 160 },
-  { nombre: "06-ficha-gantt", ruta: "/projects/ltech-pmo", ancho: 1440, alto: 900, elemento: ".art-case-gantt", margen: 160 },
-  { nombre: "07-celular-inicio", ruta: "/", ancho: 390, alto: 844, escala: 3 },
-  { nombre: "08-celular-ficha", ruta: "/projects/turnosar", ancho: 390, alto: 844, escala: 3, elemento: ".art-case-pitch", margen: 120 },
+  { nombre: "01-inicio", ruta: "/", ...ESCRITORIO },
+  { nombre: "02-inicio-areas", ruta: "/", ...ESCRITORIO, elemento: ".art-hero-features" },
+  { nombre: "03-inicio-recorridos", ruta: "/", ...ESCRITORIO, elemento: ".art-area-group__title", bloque: "start" },
+  { nombre: "04-inicio-marcas", ruta: "/", ...ESCRITORIO, elemento: ".art-brands-strip" },
+  { nombre: "05-contacto", ruta: "/", ...ESCRITORIO, elemento: "#contacto", bloque: "start" },
+  { nombre: "06-menu-lateral", ruta: "/", ...ESCRITORIO, accion: "menu" },
+  { nombre: "07-proyectos", ruta: "/projects", ...ESCRITORIO },
+  { nombre: "08-ficha-encabezado", ruta: "/projects/vertice", ...ESCRITORIO, elemento: ".art-case-pitch", bloque: "start" },
+  { nombre: "09-ficha-producto", ruta: "/projects/vertice", ...ESCRITORIO, elemento: "#producto", bloque: "start" },
+  { nombre: "10-ficha-dashboard", ruta: "/projects/pulso", ...ESCRITORIO, elemento: 'img[src*="pulso/dashboard.png"]' },
+  { nombre: "11-ficha-gantt", ruta: "/projects/ltech-pmo", ...ESCRITORIO, elemento: ".art-case-gantt" },
+  { nombre: "12-educacion", ruta: "/history", ...ESCRITORIO },
+  { nombre: "13-experiencia", ruta: "/experience", ...ESCRITORIO },
+  { nombre: "14-celular-inicio", ruta: "/", ...CELULAR },
+  { nombre: "15-celular-menu", ruta: "/", ...CELULAR, accion: "menu" },
+  { nombre: "16-celular-ficha", ruta: "/projects/turnosar", ...CELULAR, elemento: ".art-case-pitch", bloque: "start" },
+  { nombre: "17-celular-contacto", ruta: "/", ...CELULAR, elemento: "#contacto", bloque: "start" },
 ];
 
 const navegador = await chromium.launch();
@@ -24,16 +36,16 @@ for (const t of TOMAS) {
   await pagina.goto(BASE + t.ruta, { waitUntil: "networkidle" });
   // Las imágenes cargan en diferido: se recorre la página para que aparezcan todas
   await pagina.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); }
-    window.scrollTo(0, 0);
+    const marco = document.querySelector("#scrollbar") ?? document.scrollingElement;
+    for (let y = 0; y < marco.scrollHeight; y += 500) { marco.scrollTop = y; window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 70)); }
+    marco.scrollTop = 0; window.scrollTo(0, 0);
   });
+  await pagina.waitForTimeout(600);
   if (t.elemento) {
-    await pagina.evaluate(({ sel, margen }) => {
-      const el = document.querySelector(sel);
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - margen);
-    }, { sel: t.elemento, margen: t.margen ?? 0 });
+    await pagina.evaluate(({ sel, bloque }) => document.querySelector(sel).scrollIntoView({ block: bloque ?? "center" }), { sel: t.elemento, bloque: t.bloque });
   }
-  await pagina.waitForTimeout(1200);
+  if (t.accion === "menu") await pagina.click(".art-menu-bar-btn");
+  await pagina.waitForTimeout(1300);
   await pagina.screenshot({ path: path.join(SALIDA, `${t.nombre}.png`) });
   await pagina.close();
   console.log(t.nombre);
